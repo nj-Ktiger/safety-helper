@@ -521,7 +521,7 @@
         '행정처분·은폐 이력 없음'
       ];
       return {
-        contractorName: '(주)성실기전설비',
+        contractorName: '(주)고블린기전설비',
         contractorCeo: '이수급',
         workTitle: site + ' 배관 및 전기설비 유지보수 도급',
         contractPeriod: d + ' ~ 2027-12-31',
@@ -540,7 +540,7 @@
         meetingDateTime: d + ' 14:00 ~ 15:00',
         meetingPlace: site + ' 안전회의실',
         hostAttendees: mgr + '(도급인 안전담당), 박관리(시설팀장)',
-        subAttendees: '(주)성실기전설비 이수급 소장, (주)클린환경 최반장',
+        subAttendees: '(주)고블린기전설비 이수급 소장, (주)슬라임클린환경 최반장',
         jointCheckResult: '합동점검 결과: 분전반 LOTO 잠금장치 양호 / 자재 적치장 통로 정리 1건 즉시 시정 완료',
         agendas: [
           { topic: '작업의 시작 및 종료 시간', detail: '평일 08:00~17:00 준수, 야간·휴일 작업 시 1일 전 사전 승인 필수', actionOwner: '도급·수급 반장' },
@@ -550,10 +550,10 @@
           { topic: '순회·합동안전점검 및 개선결과', detail: '금월 합동점검 시 지적된 자재 적치 통로 침범 즉시 정리 완료 확인', actionOwner: '최반장' }
         ],
         signers: [
-          { side: '도급인', org: (profile && profile.companyName) || '(주)한빛안전식품', name: mgr },
-          { side: '도급인', org: (profile && profile.companyName) || '(주)한빛안전식품', name: '박관리' },
-          { side: '수급인', org: '(주)성실기전설비', name: '이수급' },
-          { side: '수급인', org: '(주)클린환경', name: '최반장' }
+          { side: '도급인', org: (profile && profile.companyName) || '(주)오크가끓인마녀국수', name: mgr },
+          { side: '도급인', org: (profile && profile.companyName) || '(주)오크가끓인마녀국수', name: '박관리' },
+          { side: '수급인', org: '(주)고블린기전설비', name: '이수급' },
+          { side: '수급인', org: '(주)슬라임클린환경', name: '최반장' }
         ]
       };
     }
@@ -1257,7 +1257,7 @@
         '<span>판정: <strong>' + esc(summary.grade + ' · ' + summary.passText) + '</strong></span>' +
         '</div>' +
         '<div class="form-grid">' +
-        '<div class="field"><label>수급업체명</label><input type="text" data-field="contractorName" value="' + esc(data.contractorName) + '" placeholder="예: (주)성실기전설비"></div>' +
+        '<div class="field"><label>수급업체명</label><input type="text" data-field="contractorName" value="' + esc(data.contractorName) + '" placeholder="예: (주)고블린기전설비"></div>' +
         '<div class="field"><label>수급인 대표자</label><input type="text" data-field="contractorCeo" value="' + esc(data.contractorCeo) + '"></div>' +
         '<div class="field"><label>도급·용역 작업명</label><input type="text" data-field="workTitle" value="' + esc(data.workTitle) + '"></div>' +
         '<div class="field"><label>계약 기간</label><input type="text" data-field="contractPeriod" value="' + esc(data.contractPeriod) + '"></div>' +

@@ -17,7 +17,7 @@
 
   function makeDefaultProfile(siteName) {
     return {
-      companyName: '(주)한빛안전식품',
+      companyName: '(주)오크가끓인마녀국수',
       siteName: siteName || '제1사업장',
       ceoName: '홍길동',
       managerName: '김안전',

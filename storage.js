@@ -59,7 +59,7 @@
     const cleanName = String(name || '').trim() || '새 공사/사업장';
     const profile = Object.assign(
       {
-        companyName: '(주)한빛안전',
+        companyName: '(주)오크가끓인마녀국수',
         siteName: cleanName,
         ceoName: '홍길동',
         managerName: '김안전',
@@ -98,6 +98,16 @@
     const raw = lsGet(WORKSPACE_KEY);
     const parsed = safeJsonParse(raw, null);
     if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
+      let migrated = false;
+      parsed.projects.forEach(function (p) {
+        if (p && p.profile && (p.profile.companyName === '(주)한빛안전식품' || p.profile.companyName === '(주)한빛안전')) {
+          p.profile.companyName = '(주)오크가끓인마녀국수';
+          migrated = true;
+        }
+      });
+      if (migrated) {
+        saveWorkspace(parsed);
+      }
       const hasActive = parsed.projects.some(function (p) {
         return p.id === parsed.activeProjectId;
       });
