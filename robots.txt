@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nj-ktiger.github.io/safety-helper/sitemap.xml

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30초 우리 회사 법정 안전서류 자가진단 · 양식 생성기</title>
+  <meta name="description" content="업종(건설·제조·서비스), 상시근로자 수 및 공사금액, 위험요인만 고르면 산업안전보건법·중대재해처벌법 필수 서류 진단부터 내용 작성, PDF 및 KOSHA/법정 별지 HWPX(한글) 다운로드까지 한 번에 해결하세요.">
+  <meta name="keywords" content="안전보건교육일지, TBM 일지, 위험성평가 양식, 중대재해처벌법 반기점검표, 정전작업계획서, 적격수급인 선정 평가표, 안전보건협의체 회의록, 법정 안전서류, HWPX">
+  <meta property="og:title" content="30초 우리 회사 법정 안전서류 자가진단 · 양식 생성기">
+  <meta property="og:description" content="업종·규모·위험요인별 필수 법정 안전서류 추출 + 내용 기입 + PDF/HWPX(한글) 즉시 발급">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "30초 우리 회사 법정 안전서류 자가진단 · 양식 생성기",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "inLanguage": "ko",
+    "description": "산업안전보건법 및 중대재해처벌법 필수 서류 자가진단, 작성, PDF·HWPX 출력 도구"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="storage.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="hwpx.js"></script>
+  <script defer src="ics.js"></script>
+  <script defer src="forms.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div class="brand">
+          <div class="brand-icon">안</div>
+          <div>
+            <h1>30초 우리 회사 법정 안전서류 자가진단 · 양식 생성기</h1>
+            <p>업종·규모·위험요인만 고르면 필수 법정서류 추출 + 내용 기입 + PDF · HWPX(한글) 즉시 발급</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="stat-pill" id="summaryStat">필수 서류 0건</span>
+          <button type="button" class="btn btn-ics" id="downloadIcsBtn">📅 연간 일정(.ics) 내려받기</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STEP 0: Project & Common Company Profile -->
+    <section class="card step-card step-zero no-print" aria-label="작업 현장 및 사업장 기본정보">
+      <div class="step-card-head">
+        <div class="step-head-left">
+          <span class="step-badge">기본</span>
+          <div>
+            <h2>작업 현장 &amp; 사업장 기본정보</h2>
+            <p class="step-desc">여기에 한 번 적어두면 아래 모든 안전서류에 자동으로 채워집니다.</p>
+          </div>
+        </div>
+        <span class="step-summary-pill">전 서류 자동 기입</span>
+      </div>
+
+      <div class="step-card-body">
+        <div class="project-bar" aria-label="공사·현장별 저장 및 관리">
+          <div class="project-bar-left">
+            <label for="projectSelect" class="project-label">📂 작업 중인 공사/현장</label>
+            <select id="projectSelect" class="project-select"></select>
+            <span class="saved-at" id="projectSavedAt">자동 저장됨</span>
+          </div>
+          <div class="project-bar-actions">
+            <button type="button" class="btn-xs btn-save" id="saveProjectBtn">💾 저장</button>
+            <button type="button" class="btn-xs" id="newProjectBtn">➕ 새 공사</button>
+            <button type="button" class="btn-xs" id="renameProjectBtn">✏️ 이름변경</button>
+            <button type="button" class="btn-xs btn-warn" id="resetProjectBtn">🔄 초기화</button>
+            <button type="button" class="btn-xs btn-danger" id="deleteProjectBtn">🗑️ 삭제</button>
+            <span class="bar-sep" aria-hidden="true">|</span>
+            <button type="button" class="btn-xs" id="exportProjectBtn">📤 백업</button>
+            <button type="button" class="btn-xs" id="importProjectBtn">📥 불러오기</button>
+            <input type="file" id="importProjectInput" accept=".json,.safety.json" hidden>
+          </div>
+        </div>
+
+        <div class="profile-strip" aria-label="사업장 기본정보 입력">
+          <div class="profile-field">
+            <label for="profileCompany">사업장명 (자동 기입)</label>
+            <input id="profileCompany" type="text" placeholder="예: (주)한빛안전식품">
+          </div>
+          <div class="profile-field">
+            <label for="profileSite">현장 / 부서명</label>
+            <input id="profileSite" type="text" placeholder="예: 평택 제1공장">
+          </div>
+          <div class="profile-field">
+            <label for="profileCeo">대표자 / 경영책임자</label>
+            <input id="profileCeo" type="text" placeholder="예: 홍길동">
+          </div>
+          <div class="profile-field">
+            <label for="profileManager">안전담당자 / 작성자</label>
+            <input id="profileManager" type="text" placeholder="예: 김안전">
+          </div>
+          <div class="profile-field">
+            <label for="profileDate">기준 작성일</label>
+            <input id="profileDate" type="date">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="steps-toggle-bar no-print" id="stepsToggleBar">
+      <div class="steps-toggle-info">
+        <strong>사업장 조건 설정 (STEP 01 ~ 03)</strong>
+        <span id="stepsCompactSummary">제조업 › 식품제조업 · 20~49인 · 위험요인 2개</span>
+      </div>
+      <button type="button" class="btn-xs" id="toggleStepsBtn">▲ 조건 설정 접기</button>
+    </div>
+
+    <!-- STEP 01 ~ 03: Distinct Step Cards -->
+    <div class="steps-stack no-print" id="stepsStack" aria-label="사업장 조건 진단 단계">
+      <!-- STEP 01 -->
+      <section class="card step-card step-1">
+        <div class="step-card-head">
+          <div class="step-head-left">
+            <span class="step-badge">STEP 01</span>
+            <div>
+              <h2>업종 선택 (대분류 → 세부 업종)</h2>
+              <p class="step-desc">세부 업종을 고르면 해당 업종의 대표 위험요인이 자동으로 체크됩니다.</p>
+            </div>
+          </div>
+          <span class="step-summary-pill" id="step1Badge">제조업 › 식품제조업</span>
+        </div>
+        <div class="step-card-body">
+          <div class="sub-tray">
+            <span class="tray-label">대분류</span>
+            <div class="pill-group" id="industryPrimary"></div>
+          </div>
+          <div class="sub-tray">
+            <span class="tray-label">세부 업종</span>
+            <div class="pill-group" id="industrySub"></div>
+          </div>
+          <div class="info-banner" id="industryNote"></div>
+        </div>
+      </section>
+
+      <!-- STEP 02 -->
+      <section class="card step-card step-2">
+        <div class="step-card-head">
+          <div class="step-head-left">
+            <span class="step-badge">STEP 02</span>
+            <div>
+              <h2 id="scaleStepTitle">규모 선택</h2>
+              <p class="step-desc" id="scaleStepSub"></p>
+            </div>
+          </div>
+          <span class="step-summary-pill" id="step2Badge">20~49인</span>
+        </div>
+        <div class="step-card-body">
+          <div class="scale-grid" id="scaleGrid"></div>
+        </div>
+      </section>
+
+      <!-- STEP 03 -->
+      <section class="card step-card step-3">
+        <div class="step-card-head">
+          <div class="step-head-left">
+            <span class="step-badge">STEP 03</span>
+            <div>
+              <h2>보유 위험요인 &amp; 추가 법령 조건</h2>
+              <p class="step-desc">우리 현장에 없는 항목은 끄고, 해당하는 항목은 추가로 체크하세요.</p>
+            </div>
+          </div>
+          <span class="step-summary-pill" id="step3Badge">위험요인 2개 선택</span>
+        </div>
+        <div class="step-card-body">
+          <div class="risk-tray">
+            <div class="tag-grid" id="riskTagGrid"></div>
+          </div>
+          <div class="special-flags" id="specialFlags"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STEP 04 Transition Banner -->
+    <div class="workspace-banner no-print">
+      <div class="workspace-banner-left">
+        <span class="step-badge">STEP 04</span>
+        <div>
+          <h2>진단된 필수 서류 확인 &amp; 내용 입력</h2>
+          <p>왼쪽 목록에서 서류를 고르고 → 오른쪽 <strong>파란 입력 영역</strong>에 내용을 적어 PDF · HWPX로 내려받으세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <section class="workspace-grid">
+      <!-- Left: Filtered Document List -->
+      <aside class="card list-panel no-print">
+        <div class="panel-head-strip list-head">
+          <h2>📋 필수 관리 서류 목록</h2>
+          <span class="muted" id="listCountText">0건</span>
+        </div>
+
+        <div class="list-panel-inner">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>서류 준비 진행률</span>
+              <strong id="progressText">0 / 0 완료</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="filter-controls">
+            <div class="search-row">
+              <input type="search" id="docSearch" placeholder="서류명·법령·내용 검색...">
+              <select id="cycleFilter" aria-label="주기 필터">
+                <option value="all">전체 주기</option>
+                <option value="수시/작업전">수시/작업전</option>
+                <option value="월간">월간</option>
+                <option value="분기">분기</option>
+                <option value="반기">반기</option>
+                <option value="연간/정기">연간/정기</option>
+                <option value="선임/착공시">선임/착공시</option>
+              </select>
+            </div>
+            <div class="filter-tabs" id="categoryTabs">
+              <button type="button" class="ftab active" data-cat="all">전체</button>
+              <button type="button" class="ftab" data-cat="법정 필수">법정 필수</button>
+              <button type="button" class="ftab" data-cat="실무 필수">실무 필수</button>
+              <button type="button" class="ftab" data-cat="formOnly">✍️ 양식 작성 가능</button>
+            </div>
+          </div>
+
+          <div class="doc-list" id="docList"></div>
+        </div>
+      </aside>
+
+      <!-- Right: Detail + Fillable Form + A4 Preview + Export -->
+      <section class="card detail-panel" id="detailPanel">
+        <div class="detail-header no-print">
+          <div class="detail-badges" id="detailBadges"></div>
+          <h2 class="detail-title" id="detailTitle">서류를 선택하세요</h2>
+          <p class="detail-summary" id="detailSummary"></p>
+          <div class="detail-facts" id="detailFacts"></div>
+        </div>
+
+        <div class="detail-body">
+          <div class="checkpoints-box no-print" id="checkpointsBox"></div>
+
+          <div class="template-box no-print" id="templateBox">
+            <div class="template-top">
+              <div>
+                <div class="template-official-line" id="officialFormInfo"></div>
+                <div class="template-status" id="templateStatusText">기본 내장 양식 사용 중</div>
+              </div>
+              <div class="template-actions">
+                <button type="button" class="btn-xs btn-tpl" id="uploadTemplateBtn">📎 공식 HWPX 양식 등록</button>
+                <input type="file" id="uploadTemplateInput" accept=".hwpx" hidden>
+                <button type="button" class="btn-xs" id="downloadStarterTemplateBtn">📥 치환용 샘플 HWPX 받기</button>
+                <button type="button" class="btn-xs btn-danger" id="removeTemplateBtn" style="display:none;">🗑️ 템플릿 해제</button>
+              </div>
+            </div>
+            <details class="placeholder-details">
+              <summary>공식 HWPX 파일에 넣을 자동 치환 태그 보기 (클릭 시 복사)</summary>
+              <p class="placeholder-help">국가법령정보센터(법정 별지)나 안전보건공단(KOSHA)에서 내려받은 <code>.hwpx</code> 빈칸에 아래 태그(예: <code>{{사업장명}}</code>)를 적어 저장한 뒤 등록하면, 기존 표·디자인 그대로 내용만 채워집니다.</p>
+              <div class="placeholder-chips" id="placeholderGuideList"></div>
+            </details>
+          </div>
+
+          <div class="action-bar no-print">
+            <div class="tab-switch">
+              <button type="button" class="tab-btn active" id="tabEditBtn">✍️ 내용 입력</button>
+              <button type="button" class="tab-btn" id="tabPreviewBtn">👁️ A4 공문서 미리보기</button>
+            </div>
+            <div class="export-btns">
+              <button type="button" class="btn btn-sample" id="fillSampleBtn">✨ 예시 채우기</button>
+              <button type="button" class="btn btn-pdf" id="printPdfBtn">🖨️ PDF 저장 / 인쇄</button>
+              <button type="button" class="btn btn-hwpx" id="downloadHwpxBtn">📄 HWPX(한글) 다운로드</button>
+            </div>
+          </div>
+
+          <div class="editor-zone-wrap no-print">
+            <div class="editor-zone-head">
+              <strong>✍️ 서류 내용 입력 영역</strong>
+              <span>흰색 칸에 내용을 입력하면 미리보기와 PDF · HWPX에 즉시 반영됩니다</span>
+            </div>
+            <div class="editor-pane" id="editorPane"></div>
+          </div>
+
+          <div class="preview-pane hidden-screen" id="previewPane">
+            <div id="print-sheet"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <div class="footer-links">
+        <strong>실무 작성 가이드:</strong>
+        <a href="guides/education.html">안전보건교육일지</a>
+        <a href="guides/tbm.html">TBM 일지</a>
+        <a href="guides/risk.html">위험성평가(KOSHA)</a>
+        <a href="guides/sapa.html">중대재해법 반기점검</a>
+        <a href="guides/electrical.html">전기·정전작업계획서</a>
+        <span class="bar-sep">|</span>
+        <a href="about.html">서비스 소개·면책</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </div>
+      <p class="footer-disclaimer">
+        ※ 본 서비스는 국가법령정보센터(산업안전보건법·중대재해처벌법·건설기술진흥법) 및 안전보건공단(KOSHA) 공개 기준을 바탕으로 작성된 실무 참고 도구이며, 최종 법적 해석 및 감독기관 제출 전 최신 법령 확인이 필요합니다. 입력하신 모든 현장·서류 데이터는 외부 서버로 전송되지 않고 사용자 브라우저에만 저장됩니다.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
